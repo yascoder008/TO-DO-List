@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Carter+One&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Slab:wght@100..900&family=Russo+One&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+:root{
+    --lavender: #E6E6FA;
+    --white: #fff;
+    --roku-purple: #662d91;
+    --red: #d33928;
+    --dark-red: #b20909;
+    --suns-purple: #1d1160;
+    --halMark-purple: #452c63;
+    --indigo: #4B0082;
+    --grey: #c5c5c5;
+    --roku-light: #ba92d8;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Epunda Slab", serif;
+    background-repeat: no-repeat;
+    background: linear-gradient(1000deg, rgba(188, 61, 252, 1.0), rgba(86, 41, 170, 1.0));
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.taskContainer{
+    background-color: var(--lavender);
+    padding: 20px;
+    border-radius: 10px;
+    width: 70%;
+    height: auto;
+    font-size: 1.2rem;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+h1{
+    text-align: center;
+}
+
+hr{
+    margin: 5px 0;
+}
+
+.input{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+input{
+    padding: 14px;
+    border: none;
+    margin: 5px 0;
+    border-radius: 5px 0 0 5px;
+    width: 70%;
+    font-size: 1.2rem;
+}
+
+input:focus{
+    outline: none;
+}
+
+button.addBtn{
+    padding: 14px;
+    border-radius: 0 5px 5px 0;
+    border: none;
+    background-color: var(--roku-purple);
+    color: var(--white);
+    cursor: pointer;
+    width: 20%;
+    text-align: center;
+}
+
+button.addBtn:hover{
+    background-color: var(--indigo);
+}
+
+.bottom{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.bottom p{
+    font-size: 1rem;
+}
+
+.bottom button{
+    padding: 8px;
+    color: var(--white);
+    background-color: var(--suns-purple);
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.bottom button:hover{
+   background-color: var(--halMark-purple);
+}
+
+.task{
+    display: grid;
+    grid-template-columns: repeat(10 ,1fr);
+    margin: 5px 8%;
+}
+
+.task .textTask{
+    grid-column: span 8;
+    padding: 10px;
+    background-color: var(--white);
+}
+
+.task .done{
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.check{
+    border: none;
+    cursor: pointer;
+}
+
+.check:click{
+    color: var(--roku-purple);
+}
+
+.task img{
+    background-color: var(--red);
+    padding: 8px;
+    width: 40px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.task img:hover{
+    background-color: var(--dark-red);
+}
+
+input[type="checkbox"]{
+    accent-color: var(--roku-purple);
+    width: 100%;
+    border: none;
+} 
+
+button:active,
+img:active,
+input[type="checkbox"]:active{
+    transform: scale(0.9);
+}
+
+@media (max-width: 711px){
+   .taskContainer{
+    width: 90%;
+   }
+   .task .textTask{
+    grid-column: span 10;
+   }
+   img{
+    width: 30px;
+   }
+   input[type="checkbox"]{
+        width: 60px;
+   }
+}
+
+@media (max-width: 300px){
+    .input{
+        flex-direction: column;
+    }
+    
+    input{
+        width: 90%;
+    }
+    
+    .input button{
+        border-radius: 6px;
+        width: 90%;
+    }
+
+    .bottom{
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    img{
+        width: 20px;
+   }
+   input[type="checkbox"]{
+        width: 80px;
+   }
+}
